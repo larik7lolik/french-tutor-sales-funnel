@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мое предложение для вас</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(to bottom, #FFD700 0%, #FFA500 15%, #87CEEB 100%);
+            min-height: 120vh;
+            padding: 40px 15px;
+        }
+        .main-container {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+        .card {
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        .top-banner {
+            background: linear-gradient(135deg, #1E5AA8, #4A90E2);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        .top-banner h1 {
+            font-size: 34px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .top-banner .subtitle {
+            font-size: 18px;
+            opacity: 0.95;
+        }
+        .greeting-section {
+            background: linear-gradient(135deg, #FFC0CB, #FFB6D9);
+            padding: 30px;
+            text-align: center;
+        }
+        .greeting-section h2 {
+            color: #1E5AA8;
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+        .greeting-section p {
+            color: #333;
+            font-size: 17px;
+            font-weight: 500;
+        }
+        .content-area {
+            padding: 45px 35px 60px 35px;
+        }
+        .intro-text {
+            text-align: center;
+            color: #555;
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 40px;
+        }
+        .intro-text strong {
+            color: #1E5AA8;
+            font-size: 20px;
+        }
+        .program-title {
+            text-align: center;
+            color: #4A90E2;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 35px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #87CEEB;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        .feature-box {
+            background: linear-gradient(135deg, #F0F8FF, #E6F3FF);
+            border: 2px solid #87CEEB;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .feature-box:hover {
+            transform: scale(1.05);
+            border-color: #4A90E2;
+            box-shadow: 0 8px 25px rgba(74, 144, 226, 0.3);
+        }
+        .feature-box .icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            display: block;
+        }
+        .feature-box h3 {
+            color: #1E5AA8;
+            font-size: 20px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+        .feature-box p {
+            color: #555;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+        .process-section {
+            background: #FFF9E6;
+            border-radius: 15px;
+            padding: 35px;
+            margin: 40px 0;
+        }
+        .process-section h3 {
+            color: #1E5AA8;
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin: 20px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            border-left: 5px solid #FFD700;
+        }
+        .step-number {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #1E5AA8;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-right: 20px;
+        }
+        .step-content h4 {
+            color: #1E5AA8;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+        .step-content p {
+            color: #555;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+        .guarantee {
+            background: linear-gradient(135deg, #FFB6D9, #FF69B4);
+            color: white;
+            padding: 35px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        .guarantee h3 {
+            font-size: 26px;
+            margin-bottom: 15px;
+        }
+        .guarantee p {
+            font-size: 18px;
+            line-height: 1.6;
+        }
+        .testimonial {
+            background: #E6F3FF;
+            border-left: 5px solid #4A90E2;
+            padding: 25px;
+            margin-top: 30px;
+            border-radius: 10px;
+            font-style: italic;
+        }
+        .testimonial p {
+            color: #333;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        .testimonial .author {
+            color: #4A90E2;
+            font-weight: 600;
+            font-style: normal;
+            text-align: right;
+        }
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #4A90E2, #1E5AA8);
+            color: white;
+            padding: 18px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 700;
+            margin: 30px 0 40px 0;
+            box-shadow: 0 5px 20px rgba(74, 144, 226, 0.4);
+            transition: transform 0.3s ease;
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(74, 144, 226, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="card">
+            <div class="top-banner">
+                <h1>🎓 Авторская программа обучения</h1>
+                <p class="subtitle">Французский язык с нуля до уверенного владения</p>
+            </div>
+
+            <div class="greeting-section">
+                <h2>{{name}}, у меня есть решение для вас!</h2>
+                <p>Персональная программа от репетитора с опытом {{tutor_experience}} лет</p>
+            </div>
+
+            <div class="content-area">
+                <div class="intro-text">
+                    Здравствуйте, <strong>{{name}} {{surname}}</strong>!<br><br>
+                    Вы находитесь в точке, где нужна профессиональная помощь. 
+                    Я — репетитор французского языка, и я знаю, как превратить 
+                    ваши трудности в достижения!
+                </div>
+
+                <h2 class="program-title">Что включает программа обучения</h2>
+
+                <div class="features-grid">
+                    <div class="feature-box">
+                        <span class="icon">🎯</span>
+                        <h3>Диагностика уровня</h3>
+                        <p>Первое занятие — бесплатное! Определяем ваш уровень, цели и составляем индивидуальный план.</p>
+                    </div>
+
+                    <div class="feature-box">
+                        <span class="icon">📚</span>
+                        <h3>Авторские материалы</h3>
+                        <p>Использую современные учебники, интерактивные упражнения и аутентичные французские материалы.</p>
+                    </div>
+
+                    <div class="feature-box">
+                        <span class="icon">💬</span>
+                        <h3>Живое общение</h3>
+                        <p>70% занятия — разговорная практика. Вы будете говорить с первого урока!</p>
+                    </div>
+
+                    <div class="feature-box">
+                        <span class="icon">🏆</span>
+                        <h3>Подготовка к ЕГЭ/ОГЭ</h3>
+                        <p>Специализированная программа для тех, кто готовится к экзаменам. Знаю все подводные камни!</p>
+                    </div>
+
+                    <div class="feature-box">
+                        <span class="icon">📱</span>
+                        <h3>Поддержка 24/7</h3>
+                        <p>Вопросы между занятиями? Пишите! Я всегда на связи и помогу разобраться с домашним заданием.</p>
+                    </div>
+
+                    <div class="feature-box">
+                        <span class="icon">📊</span>
+                        <h3>Отслеживание прогресса</h3>
+                        <p>Регулярные тесты и отчеты. Вы увидите свой прогресс уже через месяц занятий!</p>
+                    </div>
+                </div>
+
+                <div class="process-section">
+                    <h3>📝 Как проходят занятия:</h3>
+                    
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Разминка (5-7 минут)</h4>
+                            <p>Обсуждаем новости, погоду, планы — переключаемся на французский.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Проверка домашнего задания (10 минут)</h4>
+                            <p>Разбираем ошибки, отвечаю на вопросы.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Новый материал (20-25 минут)</h4>
+                            <p>Изучаем грамматику, лексику, отрабатываем на практике.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Разговорная практика (15-20 минут)</h4>
+                            <p>Диалоги, ролевые игры, обсуждения — применяем изученное.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h4>Домашнее задание (5 минут)</h4>
+                            <p>Объясняю задание, отвечаю на вопросы.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial">
+                    <p>
+                        "Занимаюсь с репетитором уже полгода. Оценка в школе выросла с тройки до пятерки! 
+                        Теперь французский — мой любимый предмет. Спасибо за терпение и интересные уроки!"
+                    </p>
+                    <p class="author">— Анна С., 9 класс</p>
+                </div>
+
+                <div class="guarantee">
+                    <h3>✨ Гарантия результата</h3>
+                    <p>
+                        Если после 4 занятий вы не увидите прогресс — 
+                        верну деньги за все уроки. Но за {{tutor_experience}} лет работы 
+                        такого ни разу не случалось!
+                    </p>
+                </div>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <a href="https://lola-parle.ru" class="cta-button">
+                        Записаться на занятие 🎓
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

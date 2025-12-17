@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ограниченное предложение!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #1E5AA8, #4A90E2, #87CEEB);
+            min-height: 120vh;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        .urgent-banner {
+            background: linear-gradient(135deg, #FF4444, #FF6B6B);
+            color: white;
+            padding: 20px 30px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: 1px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.85; }
+        }
+        .header {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            padding: 45px 35px;
+            text-align: center;
+        }
+        .header h1 {
+            color: #1E5AA8;
+            font-size: 34px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+        .header .subtitle {
+            color: #333;
+            font-size: 19px;
+            font-weight: 600;
+        }
+        .timer-section {
+            background: linear-gradient(135deg, #4A90E2, #1E5AA8);
+            color: white;
+            padding: 35px;
+            text-align: center;
+        }
+        .timer-section h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .timer-box {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            border-radius: 15px;
+            padding: 20px;
+            min-width: 100px;
+        }
+        .timer-box .number {
+            font-size: 42px;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+        .timer-box .label {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 45px 35px 60px 35px;
+        }
+        .greeting {
+            background: #FFF9E6;
+            border-left: 6px solid #FFD700;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+        }
+        .greeting h3 {
+            color: #1E5AA8;
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+        .greeting p {
+            color: #333;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+        .offer-box {
+            background: linear-gradient(135deg, #FFB6D9, #FFC0CB);
+            border-radius: 15px;
+            padding: 35px;
+            margin: 30px 0;
+            text-align: center;
+            border: 3px solid #FF69B4;
+        }
+        .offer-box h3 {
+            color: #1E5AA8;
+            font-size: 28px;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+        .offer-box .discount {
+            font-size: 52px;
+            font-weight: 800;
+            color: #FF1493;
+            margin: 15px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        .offer-box .description {
+            color: #1E5AA8;
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 1.5;
+            margin-top: 15px;
+        }
+        .benefits-list {
+            background: #F0F8FF;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+        .benefits-list h4 {
+            color: #1E5AA8;
+            font-size: 22px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            margin: 10px 0;
+            background: white;
+            border-radius: 10px;
+            border-left: 4px solid #4A90E2;
+        }
+        .benefit-item .icon {
+            font-size: 32px;
+            margin-right: 15px;
+        }
+        .benefit-item p {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        .urgency-reasons {
+            background: #FFF0F5;
+            border: 3px solid #FFB6D9;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+        .urgency-reasons h4 {
+            color: #FF1493;
+            font-size: 22px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 700;
+        }
+        .urgency-reasons ul {
+            list-style: none;
+            padding: 0;
+        }
+        .urgency-reasons li {
+            padding: 12px 0;
+            padding-left: 35px;
+            position: relative;
+            color: #333;
+            font-size: 16px;
+            line-height: 1.5;
+            font-weight: 500;
+        }
+        .urgency-reasons li::before {
+            content: "⚡";
+            position: absolute;
+            left: 0;
+            font-size: 24px;
+        }
+        .cta-section {
+            background: linear-gradient(135deg, #4A90E2, #1E5AA8);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        .cta-section h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+        .cta-section .cta-text {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        .cta-section .contact {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+        .cta-section .contact p {
+            font-size: 19px;
+            margin: 10px 0;
+            font-weight: 700;
+        }
+        .warning-footer {
+            background: #FFD700;
+            color: #1E5AA8;
+            padding: 20px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 16px;
+        }
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #4A90E2, #1E5AA8);
+            color: white;
+            padding: 18px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 700;
+            margin: 30px 0 40px 0;
+            box-shadow: 0 5px 20px rgba(74, 144, 226, 0.4);
+            transition: transform 0.3s ease;
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(74, 144, 226, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="urgent-banner">
+            ⚠️ СПЕЦИАЛЬНОЕ ПРЕДЛОЖЕНИЕ ДЕЙСТВУЕТ ОГРАНИЧЕННОЕ ВРЕМЯ! ⚠️
+        </div>
+
+        <div class="header">
+            <h1>🎁 Эксклюзивная скидка для вас!</h1>
+            <p class="subtitle">Успейте записаться на занятия по специальной цене</p>
+        </div>
+
+        <div class="timer-section">
+            <h2>⏰ До окончания акции осталось:</h2>
+            <div class="timer">
+                <div class="timer-box">
+                    <div class="number">3</div>
+                    <div class="label">Дней</div>
+                </div>
+                <div class="timer-box">
+                    <div class="number">12</div>
+                    <div class="label">Часов</div>
+                </div>
+                <div class="timer-box">
+                    <div class="number">45</div>
+                    <div class="label">Минут</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="greeting">
+                <h3>Уважаемый(ая) {{name}} {{surname}}!</h3>
+                <p>
+                    Я знаю, что вы серьезно настроены улучшить свой французский. 
+                    Поэтому у меня для вас особое предложение, которое действует 
+                    только до <strong>{{discount_end_date}}</strong>!
+                </p>
+            </div>
+
+            <div class="offer-box">
+                <h3>🌟 СПЕЦИАЛЬНОЕ ПРЕДЛОЖЕНИЕ 🌟</h3>
+                <div class="discount">-30%</div>
+                <p class="description">
+                    При покупке абонемента на 8 или 16 занятий<br>
+                    + БЕСПЛАТНОЕ первое занятие<br>
+                    + Учебные материалы в подарок
+                </p>
+            </div>
+
+            <div class="benefits-list">
+                <h4>✨ Что вы получаете:</h4>
+                <div class="benefit-item">
+                    <span class="icon">🎯</span>
+                    <p><strong>Индивидуальная программа</strong> — разработана специально под ваш уровень и цели</p>
+                </div>
+                <div class="benefit-item">
+                    <span class="icon">📚</span>
+                    <p><strong>Все материалы</strong> — учебники, рабочие тетради, аудио в электронном виде</p>
+                </div>
+                <div class="benefit-item">
+                    <span class="icon">💬</span>
+                    <p><strong>Поддержка 24/7</strong> — отвечаю на вопросы между занятиями в любое время</p>
+                </div>
+                <div class="benefit-item">
+                    <span class="icon">🏆</span>
+                    <p><strong>Гарантия результата</strong> — прогресс заметен уже через 1 месяц</p>
+                </div>
+            </div>
+
+            <div class="urgency-reasons">
+                <h4>⚡ Почему нельзя откладывать:</h4>
+                <ul>
+                    <li>Каждый день без практики — это шаг назад в обучении</li>
+                    <li>До {{event_name}} остается всего {{days_to_event}} дней</li>
+                    <li>Свободных мест осталось только {{places_left}}</li>
+                    <li>Школьная программа не ждет — пробелы накапливаются</li>
+                    <li>Чем раньше начнете, тем быстрее увидите результат</li>
+                </ul>
+            </div>
+
+            <div class="cta-section">
+                <h3>🚀 Запишитесь прямо сейчас!</h3>
+                <p class="cta-text">
+                    {{name}}, не упустите эту возможность! Скидка 30% действует 
+                    только до {{discount_end_date}}. После этой даты занятия будут 
+                    доступны только по полной стоимости.
+                </p>
+                <div class="contact">
+                    <p>📱 Звоните: {{phone}}</p>
+                    <p>💬 Пишите: {{telegram_id}}</p>
+                    <p>📧 Email: {{email}}</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="https://lola-parle.ru" class="cta-button">
+                    Записаться на занятие 🎓
+                </a>
+            </div>
+        </div>
+
+        <div class="warning-footer">
+            ⏰ Предложение ограничено! Успейте записаться до {{discount_end_date}}!
+        </div>
+    </div>
+</body>
+</html>
+

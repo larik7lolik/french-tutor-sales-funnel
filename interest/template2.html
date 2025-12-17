@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Почему французский не получается?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: #E6F3FF;
+            min-height: 120vh;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(30, 90, 168, 0.15);
+        }
+        .banner {
+            background: linear-gradient(90deg, #FFD700 0%, #FFA500 100%);
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+        .banner h1 {
+            color: #1E5AA8;
+            font-size: 38px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .banner p {
+            color: #333;
+            font-size: 20px;
+            font-weight: 500;
+        }
+        .content {
+            padding: 40px 35px 60px 35px;
+        }
+        .personal-greeting {
+            background: linear-gradient(135deg, #4A90E2, #87CEEB);
+            color: white;
+            padding: 20px 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            font-size: 21px;
+        }
+        .personal-greeting strong {
+            font-size: 25px;
+        }
+        .pain-points {
+            margin: 30px 0;
+        }
+        .pain-points h2 {
+            color: #1E5AA8;
+            font-size: 28px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .pain-card {
+            background: #FFF0F5;
+            border: 2px solid #FFB6D9;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 0;
+            transition: transform 0.3s ease;
+        }
+        .pain-card:hover {
+            transform: translateX(5px);
+        }
+        .pain-card h3 {
+            color: #FF69B4;
+            font-size: 22px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        .pain-card h3::before {
+            content: "⚠️";
+            margin-right: 10px;
+            font-size: 20px;
+        }
+        .pain-card p {
+            color: #555;
+            line-height: 1.6;
+            font-size: 18px;
+        }
+        .statistics {
+            background: #F0F8FF;
+            border-left: 5px solid #4A90E2;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 8px;
+        }
+        .statistics p {
+            color: #1E5AA8;
+            font-size: 19px;
+            line-height: 1.7;
+            font-weight: 500;
+        }
+        .cta-hint {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 30px;
+        }
+        .cta-hint p {
+            color: #1E5AA8;
+            font-size: 20px;
+            font-weight: 600;
+        }
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #4A90E2, #1E5AA8);
+            color: white;
+            padding: 18px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 700;
+            margin: 30px 0 40px 0;
+            box-shadow: 0 5px 20px rgba(74, 144, 226, 0.4);
+            transition: transform 0.3s ease;
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(74, 144, 226, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="banner">
+            <h1>🎯 {{name}}, узнайте себя?</h1>
+            <p>Главные причины неудач в изучении французского</p>
+        </div>
+        
+        <div class="content">
+            <div class="personal-greeting">
+                Здравствуйте, <strong>{{name}} {{surname}}</strong>! 
+                <br>Вы учитесь в <strong>{{class_or_course}}</strong> и изучаете французский язык.
+            </div>
+
+            <div class="pain-points">
+                <h2>С чем вы столкнулись?</h2>
+                
+                <div class="pain-card">
+                    <h3>Нет системного подхода</h3>
+                    <p>
+                        В школе дают разрозненные знания, нет четкой системы. 
+                        Вы учите слова, но не можете составить предложение. 
+                        Знаете правила, но не понимаете, как их применять.
+                    </p>
+                </div>
+
+                <div class="pain-card">
+                    <h3>Отсутствие практики</h3>
+                    <p>
+                        На уроках мало времени для разговорной практики. 
+                        30 учеников в классе — каждому достается по 2 минуты. 
+                        Как научиться говорить при таких условиях?
+                    </p>
+                </div>
+
+                <div class="pain-card">
+                    <h3>Страх перед экзаменами</h3>
+                    <p>
+                        ОГЭ, ЕГЭ, сессия... Приближаются важные испытания, 
+                        а вы чувствуете, что не готовы. Пробелы накапливаются, 
+                        уверенность падает.
+                    </p>
+                </div>
+
+                <div class="pain-card">
+                    <h3>Скучная подача материала</h3>
+                    <p>
+                        Устаревшие учебники, монотонные упражнения... 
+                        Французский превращается в рутину вместо увлекательного 
+                        путешествия в мир новой культуры.
+                    </p>
+                </div>
+            </div>
+
+            <div class="statistics">
+                <p>
+                    📊 Знаете ли вы, что <strong>73% учеников</strong> испытывают трудности 
+                    с французской грамматикой, а <strong>65%</strong> не могут преодолеть 
+                    языковой барьер без индивидуальной поддержки?
+                </p>
+            </div>
+
+            <div class="cta-hint">
+                <p>
+                    Но есть хорошая новость: все эти проблемы решаемы! 💡
+                </p>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="https://lola-parle.ru" class="cta-button">
+                    Записаться на занятие 🎓
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

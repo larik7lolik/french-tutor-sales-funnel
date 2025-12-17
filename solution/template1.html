@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Решение для изучения французского</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #E6F3FF 0%, #F0F8FF 100%);
+            min-height: 120vh;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(74, 144, 226, 0.2);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #4A90E2, #87CEEB);
+            color: white;
+            padding: 45px 35px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        .header p {
+            font-size: 18px;
+            opacity: 0.95;
+            line-height: 1.5;
+        }
+        .personal-block {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            padding: 25px 35px;
+            text-align: center;
+        }
+        .personal-block h2 {
+            color: #1E5AA8;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        .content {
+            padding: 40px 35px 60px 35px;
+        }
+        .intro {
+            background: #FFF9E6;
+            border-left: 5px solid #FFD700;
+            padding: 25px;
+            margin-bottom: 35px;
+            border-radius: 10px;
+        }
+        .intro p {
+            color: #333;
+            font-size: 17px;
+            line-height: 1.7;
+        }
+        .intro strong {
+            color: #1E5AA8;
+        }
+        .solution-section h3 {
+            color: #4A90E2;
+            font-size: 26px;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+        .benefits {
+            display: grid;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .benefit-card {
+            background: linear-gradient(135deg, #F0F8FF, #E6F3FF);
+            border-radius: 15px;
+            padding: 25px;
+            border: 2px solid #87CEEB;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(74, 144, 226, 0.3);
+        }
+        .benefit-card h4 {
+            color: #1E5AA8;
+            font-size: 20px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+        .benefit-card h4 .emoji {
+            margin-right: 12px;
+            font-size: 28px;
+        }
+        .benefit-card p {
+            color: #555;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+        .highlight-box {
+            background: linear-gradient(135deg, #FFB6D9, #FFC0CB);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 35px;
+        }
+        .highlight-box h3 {
+            color: #1E5AA8;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        .highlight-box p {
+            color: #333;
+            font-size: 17px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+        .method-list {
+            background: white;
+            border: 3px solid #4A90E2;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 25px;
+        }
+        .method-list ul {
+            list-style: none;
+            padding: 0;
+        }
+        .method-list li {
+            padding: 12px 0;
+            padding-left: 35px;
+            position: relative;
+            color: #333;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        .method-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4A90E2;
+            font-weight: bold;
+            font-size: 20px;
+        }
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #4A90E2, #1E5AA8);
+            color: white;
+            padding: 18px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 700;
+            margin: 30px 0 40px 0;
+            box-shadow: 0 5px 20px rgba(74, 144, 226, 0.4);
+            transition: transform 0.3s ease;
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(74, 144, 226, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✨ Индивидуальные занятия — ваш путь к успеху!</h1>
+            <p>Персональный подход к изучению французского языка</p>
+        </div>
+
+        <div class="personal-block">
+            <h2>Специально для {{name}} {{surname}}</h2>
+        </div>
+
+        <div class="content">
+            <div class="intro">
+                <p>
+                    <strong>Дорогой(ая) {{name}}!</strong><br><br>
+                    Теперь, когда мы определили проблемы, давайте поговорим о решении. 
+                    Как опытный репетитор французского языка, я предлагаю вам 
+                    <strong>индивидуальную программу обучения</strong>, которая учитывает 
+                    ваш уровень, цели и темп усвоения материала.
+                </p>
+            </div>
+
+            <div class="solution-section">
+                <h3>🎯 Что вы получите:</h3>
+
+                <div class="benefits">
+                    <div class="benefit-card">
+                        <h4><span class="emoji">👨‍🏫</span> Персональный подход</h4>
+                        <p>
+                            Программа составляется специально под ваши нужды. 
+                            Нужно подтянуть грамматику? Сфокусируемся на ней. 
+                            Важна разговорная практика? Будем говорить!
+                        </p>
+                    </div>
+
+                    <div class="benefit-card">
+                        <h4><span class="emoji">📖</span> Систематизация знаний</h4>
+                        <p>
+                            Разложим все по полочкам: от базовых правил до сложных конструкций. 
+                            Вы поймете логику языка и перестанете бояться грамматики.
+                        </p>
+                    </div>
+
+                    <div class="benefit-card">
+                        <h4><span class="emoji">🗣️</span> Разговорная практика</h4>
+                        <p>
+                            Каждое занятие — это живое общение на французском. 
+                            Преодолеем языковой барьер, поработаем над произношением, 
+                            научимся думать на французском.
+                        </p>
+                    </div>
+
+                    <div class="benefit-card">
+                        <h4><span class="emoji">📈</span> Подготовка к экзаменам</h4>
+                        <p>
+                            Готовитесь к ОГЭ, ЕГЭ или университетской сессии? 
+                            Разберем формат, отработаем задания, научимся избегать типичных ошибок.
+                        </p>
+                    </div>
+
+                    <div class="benefit-card">
+                        <h4><span class="emoji">⏰</span> Гибкий график</h4>
+                        <p>
+                            Занятия подстраиваются под ваше расписание. 
+                            Можем заниматься вечером после школы, в выходные 
+                            или в любое удобное для вас время.
+                        </p>
+                    </div>
+
+                    <div class="benefit-card">
+                        <h4><span class="emoji">🎮</span> Интересные материалы</h4>
+                        <p>
+                            Никаких скучных учебников! Используем современные пособия, 
+                            фильмы, песни, игры. Французский станет увлекательным хобби!
+                        </p>
+                    </div>
+                </div>
+
+                <div class="method-list">
+                    <h4 style="color: #1E5AA8; font-size: 20px; margin-bottom: 15px;">
+                        Моя методика включает:
+                    </h4>
+                    <ul>
+                        <li>Коммуникативный подход — говорим с первого занятия</li>
+                        <li>Игровые элементы для легкого запоминания</li>
+                        <li>Аутентичные материалы — изучаем живой язык</li>
+                        <li>Регулярная обратная связь по прогрессу</li>
+                        <li>Домашние задания с проверкой и разбором ошибок</li>
+                    </ul>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>💡 Результат гарантирован!</h3>
+                    <p>
+                        Мои ученики повышают успеваемость в среднем на 30-40% 
+                        уже через 2-3 месяца занятий. А главное — они начинают 
+                        <strong>любить французский язык</strong> и использовать его с уверенностью!
+                    </p>
+                </div>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <a href="https://lola-parle.ru" class="cta-button">
+                        Записаться на занятие 🎓
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

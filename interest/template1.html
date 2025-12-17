@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Проблемы с французским языком?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #4A90E2 0%, #87CEEB 100%);
+            min-height: 120vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 900px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #4A90E2, #1E5AA8);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        .header p {
+            font-size: 28px;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 50px 40px 70px 40px;
+        }
+        .greeting {
+            font-size: 32px;
+            color: #4A90E2;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+        p {
+            font-size: 22px !important;
+        }
+        .problem-list {
+            background: #FFF9E6;
+            border-left: 8px solid #FFD700;
+            padding: 35px;
+            margin: 30px 0;
+            border-radius: 15px;
+        }
+        .problem-list h3 {
+            color: #1E5AA8;
+            margin-bottom: 20px;
+            font-size: 32px;
+        }
+        .problem-item {
+            display: flex;
+            align-items: flex-start;
+            margin: 18px 0;
+        }
+        .problem-item::before {
+            content: "❌";
+            margin-right: 15px;
+            font-size: 24px;
+        }
+        .problem-item p {
+            color: #333;
+            line-height: 1.7;
+            font-size: 24px;
+        }
+        .highlight {
+            background: linear-gradient(120deg, #FFB6D9 0%, #FFC0CB 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+            text-align: center;
+        }
+        .highlight p {
+            color: #1E5AA8;
+            font-size: 26px;
+            font-weight: 600;
+        }
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #4A90E2, #1E5AA8);
+            color: white;
+            padding: 25px 60px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-size: 28px;
+            font-weight: 700;
+            margin: 40px 0 50px 0;
+            box-shadow: 0 8px 30px rgba(74, 144, 226, 0.5);
+            transition: transform 0.3s ease;
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(74, 144, 226, 0.7);
+        }
+        .footer {
+            background: #F0F8FF;
+            padding: 40px 40px 50px 40px;
+            text-align: center;
+            color: #4A90E2;
+            font-size: 22px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🇫🇷 Французский язык кажется сложным?</h1>
+            <p>Вы не одиноки в этой проблеме!</p>
+        </div>
+        <div class="content">
+            <div class="greeting">
+                Здравствуйте, <strong>{{name}}</strong>!
+            </div>
+            <p style="color: #555; line-height: 1.8; margin-bottom: 25px; font-size: 24px !important;">
+                Как {{status}}, вы наверняка сталкиваетесь с трудностями при изучении французского языка. Давайте посмотрим правде в глаза:
+            </p>
+            
+            <div class="problem-list">
+                <h3>Типичные проблемы учеников:</h3>
+                <div class="problem-item">
+                    <p><strong>Грамматика запутывает</strong> — времена глаголов, артикли, род существительных...</p>
+                </div>
+                <div class="problem-item">
+                    <p><strong>Произношение "не идет"</strong> — носовые звуки и беглая речь вызывают затруднения</p>
+                </div>
+                <div class="problem-item">
+                    <p><strong>Оценки падают</strong> — школьная программа движется быстро, не успеваете усваивать</p>
+                </div>
+                <div class="problem-item">
+                    <p><strong>Страх говорить</strong> — боитесь ошибиться и выглядеть глупо перед классом</p>
+                </div>
+            </div>
+
+            <div class="highlight">
+                <p>
+                    Знакомо? Каждый день множество учеников
+                    испытывают те же самые трудности...
+                </p>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="https://lola-parle.ru" class="cta-button">
+                    Записаться на занятие 🎓
+                </a>
+            </div>
+        </div>
+        <div class="footer">
+            С уважением, ваш репетитор французского языка
+        </div>
+    </div>
+</body>
+</html>
+

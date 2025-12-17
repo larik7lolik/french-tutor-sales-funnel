@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Времени осталось мало!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(to bottom, #FFF9E6, #F0F8FF);
+            min-height: 120vh;
+            padding: 40px 20px;
+        }
+        .wrapper {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+        .alert-top {
+            background: linear-gradient(135deg, #FF6B6B, #FF4444);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            border-radius: 10px 10px 0 0;
+            font-weight: 700;
+            font-size: 16px;
+            box-shadow: 0 3px 10px rgba(255, 68, 68, 0.4);
+        }
+        .main-card {
+            background: white;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+        .hero {
+            background: linear-gradient(135deg, #FFD700, #FFA500, #FF69B4);
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+        }
+        .hero::before {
+            content: "⚡";
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 50px;
+            animation: rotate 3s infinite;
+        }
+        .hero::after {
+            content: "⚡";
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 50px;
+            animation: rotate 3s infinite reverse;
+        }
+        @keyframes rotate {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(20deg); }
+        }
+        .hero h1 {
+            color: #1E5AA8;
+            font-size: 38px;
+            font-weight: 900;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .hero .tagline {
+            color: #333;
+            font-size: 20px;
+            font-weight: 700;
+        }
+        .countdown {
+            background: #1E5AA8;
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        .countdown h2 {
+            font-size: 26px;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .countdown-item {
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 215, 0, 0.6);
+            border-radius: 12px;
+            padding: 20px 10px;
+        }
+        .countdown-item .value {
+            font-size: 40px;
+            font-weight: 900;
+            color: #FFD700;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+        .countdown-item .unit {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+        .content-area {
+            padding: 45px 40px 60px 40px;
+        }
+        .personal-message {
+            background: linear-gradient(135deg, #E6F3FF, #F0F8FF);
+            border-left: 6px solid #4A90E2;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 35px;
+        }
+        .personal-message h3 {
+            color: #1E5AA8;
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        .personal-message p {
+            color: #333;
+            font-size: 17px;
+            line-height: 1.7;
+        }
+        .personal-message strong {
+            color: #4A90E2;
+        }
+        .urgency-block {
+            background: #FFF0F5;
+            border: 3px solid #FF69B4;
+            border-radius: 15px;
+            padding: 35px;
+            margin: 30px 0;
+        }
+        .urgency-block h3 {
+            color: #FF1493;
+            font-size: 26px;
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+        .urgency-list {
+            display: grid;
+            gap: 15px;
+        }
+        .urgency-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #FFB6D9;
+            display: flex;
+            align-items: center;
+        }
+        .urgency-item .number {
+            background: linear-gradient(135deg, #FF69B4, #FFB6D9);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 20px;
+            flex-shrink: 0;
+            margin-right: 20px;
+        }
+        .urgency-item p {
+            color: #333;
+            font-size: 16px;
+            line-height: 1.5;
+            font-weight: 500;
+        }
+        .bonus-section {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            padding: 40px;
+            border-radius: 15px;
+            margin: 35px 0;
+            text-align: center;
+        }
+        .bonus-section h3 {
+            color: #1E5AA8;
+            font-size: 28px;
+            margin-bottom: 20px;
+            font-weight: 900;
+        }
+        .bonuses {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+        .bonus-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        .bonus-card .emoji {
+            font-size: 42px;
+            display: block;
+            margin-bottom: 12px;
+        }
+        .bonus-card h4 {
+            color: #1E5AA8;
+            font-size: 18px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        .bonus-card p {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        .price-comparison {
+            background: white;
+            border: 3px solid #4A90E2;
+            border-radius: 15px;
+            padding: 35px;
+            margin: 30px 0;
+        }
+        .price-comparison h4 {
+            color: #1E5AA8;
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            margin: 15px 0;
+            background: #F0F8FF;
+            border-radius: 10px;
+        }
+        .price-row.highlight {
+            background: linear-gradient(135deg, #FFB6D9, #FFC0CB);
+            border: 2px solid #FF69B4;
+        }
+        .price-row .label {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+        .price-row .old-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 20px;
+            margin-right: 15px;
+        }
+        .price-row .new-price {
+            font-size: 28px;
+            font-weight: 900;
+            color: #FF1493;
+        }
+        .price-row .savings {
+            background: #FF1493;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .final-cta {
+            background: linear-gradient(135deg, #1E5AA8, #4A90E2);
+            color: white;
+            padding: 45px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        .final-cta h3 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            font-weight: 900;
+        }
+        .final-cta .message {
+            font-size: 19px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+        .final-cta .contact-box {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 30px;
+            border-radius: 12px;
+            border: 2px solid rgba(255, 215, 0, 0.5);
+        }
+        .final-cta .contact-box p {
+            font-size: 20px;
+            margin: 12px 0;
+            font-weight: 700;
+        }
+        .final-cta .contact-box .highlight-text {
+            color: #FFD700;
+            font-size: 22px;
+        }
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #4A90E2, #1E5AA8);
+            color: white;
+            padding: 18px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 700;
+            margin: 30px 0 40px 0;
+            box-shadow: 0 5px 20px rgba(74, 144, 226, 0.4);
+            transition: transform 0.3s ease;
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(74, 144, 226, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="alert-top">
+            🚨 ВНИМАНИЕ! Осталось всего {{places_left}} свободных мест! 🚨
+        </div>
+
+        <div class="main-card">
+            <div class="hero">
+                <h1>Последний шанс!</h1>
+                <p class="tagline">Успейте записаться на курс по специальной цене</p>
+            </div>
+
+            <div class="countdown">
+                <h2>⏰ Акция заканчивается через:</h2>
+                <div class="countdown-grid">
+                    <div class="countdown-item">
+                        <div class="value">[ДНИ]</div>
+                        <div class="unit">Дней</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="value">[ЧАСЫ]</div>
+                        <div class="unit">Часов</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="value">[МИН]</div>
+                        <div class="unit">Минут</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="value">[СЕК]</div>
+                        <div class="unit">Секунд</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-area">
+                <div class="personal-message">
+                    <h3>Дорогой(ая) {{name}}!</h3>
+                    <p>
+                        Вы изучали информацию о моих занятиях, думали, взвешивали... 
+                        Но время не ждет! <strong>{{event_name}}</strong> уже близко, 
+                        и промедление может стоить вам драгоценных баллов и уверенности.
+                    </p>
+                </div>
+
+                <div class="urgency-block">
+                    <h3>⚠️ Почему нужно действовать сейчас:</h3>
+                    <div class="urgency-list">
+                        <div class="urgency-item">
+                            <div class="number">1</div>
+                            <p>До {{event_name}} осталось всего <strong>{{days_to_event}}</strong> дней — каждый день на счету!</p>
+                        </div>
+                        <div class="urgency-item">
+                            <div class="number">2</div>
+                            <p>Свободных мест в расписании только <strong>{{places_left}}</strong> — они разбирают очень быстро!</p>
+                        </div>
+                        <div class="urgency-item">
+                            <div class="number">3</div>
+                            <p>Акция со скидкой 30% действует только до <strong>{{discount_end_date}}</strong>!</p>
+                        </div>
+                        <div class="urgency-item">
+                            <div class="number">4</div>
+                            <p>Пробелы в знаниях накапливаются — чем дольше ждете, тем сложнее наверстать!</p>
+                        </div>
+                        <div class="urgency-item">
+                            <div class="number">5</div>
+                            <p>Ваши одноклассники уже начали подготовку — не отставайте от них!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bonus-section">
+                    <h3>🎁 Бонусы при записи сегодня:</h3>
+                    <div class="bonuses">
+                        <div class="bonus-card">
+                            <span class="emoji">📚</span>
+                            <h4>Учебные материалы</h4>
+                            <p>Все необходимые пособия и рабочие тетради в подарок</p>
+                        </div>
+                        <div class="bonus-card">
+                            <span class="emoji">🎧</span>
+                            <h4>Аудиокурс</h4>
+                            <p>Коллекция аудиоматериалов для тренировки восприятия речи</p>
+                        </div>
+                        <div class="bonus-card">
+                            <span class="emoji">📝</span>
+                            <h4>План подготовки</h4>
+                            <p>Индивидуальный план до экзамена с контрольными точками</p>
+                        </div>
+                        <div class="bonus-card">
+                            <span class="emoji">💡</span>
+                            <h4>Консультация</h4>
+                            <p>Дополнительная консультация перед экзаменом бесплатно</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="price-comparison">
+                    <h4>💰 Сравните цены:</h4>
+                    <div class="price-row">
+                        <span class="label">Разовое занятие:</span>
+                        <div>
+                            <span class="old-price">2000 ₽</span>
+                            <span class="new-price">{{price_single}} ₽</span>
+                        </div>
+                    </div>
+                    <div class="price-row highlight">
+                        <span class="label">Абонемент 8 занятий:</span>
+                        <div>
+                            <span class="old-price">15000 ₽</span>
+                            <span class="new-price">{{price_8lessons}} ₽</span>
+                            <span class="savings">Экономия 4500 ₽</span>
+                        </div>
+                    </div>
+                    <div class="price-row highlight">
+                        <span class="label">Абонемент 16 занятий:</span>
+                        <div>
+                            <span class="old-price">30000 ₽</span>
+                            <span class="new-price">{{price_16lessons}} ₽</span>
+                            <span class="savings">Экономия 10800 ₽</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="final-cta">
+                    <h3>🚀 Не упустите свой шанс!</h3>
+                    <p class="message">
+                        <strong>{{name}}</strong>, сделайте первый шаг к успеху прямо сейчас! 
+                        Свяжитесь со мной любым удобным способом и забронируйте свое место. 
+                        Помните: <span class="highlight-text">предложение действует только до {{discount_end_date}}!</span>
+                    </p>
+                    <div class="contact-box">
+                        <p>📱 Телефон: <span class="highlight-text">{{phone}}</span></p>
+                        <p>💬 Telegram: <span class="highlight-text">{{telegram_id}}</span></p>
+                        <p>📧 Email: <span class="highlight-text">{{email}}</span></p>
+                        <p style="margin-top: 20px; font-size: 18px;">
+                            Напишите: "Хочу записаться по акции!" и получите скидку 30%
+                        </p>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <a href="https://lola-parle.ru" class="cta-button">
+                        Записаться на занятие 🎓
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

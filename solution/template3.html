@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ваш личный план обучения</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: #F0F8FF;
+            min-height: 120vh;
+            padding: 40px 20px;
+        }
+        .wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .hero-section {
+            background: linear-gradient(135deg, #4A90E2, #1E5AA8);
+            color: white;
+            padding: 50px 40px;
+            border-radius: 20px 20px 0 0;
+            text-align: center;
+        }
+        .hero-section h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+        .hero-section .tagline {
+            font-size: 20px;
+            opacity: 0.95;
+        }
+        .personal-banner {
+            background: linear-gradient(90deg, #FFD700, #FFA500);
+            padding: 25px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .personal-banner .info {
+            color: #1E5AA8;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .personal-banner .info strong {
+            font-size: 22px;
+        }
+        .main-content {
+            background: white;
+            padding: 45px 40px 60px 40px;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.1);
+        }
+        .introduction {
+            background: linear-gradient(135deg, #FFF9E6, #FFECB3);
+            border-left: 6px solid #FFD700;
+            padding: 30px;
+            margin-bottom: 40px;
+            border-radius: 10px;
+        }
+        .introduction h2 {
+            color: #1E5AA8;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        .introduction p {
+            color: #333;
+            font-size: 17px;
+            line-height: 1.7;
+        }
+        .section-title {
+            color: #4A90E2;
+            font-size: 28px;
+            font-weight: 700;
+            margin: 40px 0 25px 0;
+            text-align: center;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #87CEEB;
+        }
+        .solutions-container {
+            display: grid;
+            gap: 25px;
+            margin: 30px 0;
+        }
+        .solution-item {
+            background: #F0F8FF;
+            border-radius: 15px;
+            padding: 30px;
+            border: 2px solid #87CEEB;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .solution-item:hover {
+            border-color: #4A90E2;
+            box-shadow: 0 5px 20px rgba(74, 144, 226, 0.2);
+        }
+        .solution-item .number {
+            position: absolute;
+            top: -15px;
+            left: 30px;
+            background: linear-gradient(135deg, #4A90E2, #87CEEB);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 20px;
+            box-shadow: 0 3px 10px rgba(74, 144, 226, 0.4);
+        }
+        .solution-item h3 {
+            color: #1E5AA8;
+            font-size: 22px;
+            margin-bottom: 15px;
+            margin-left: 20px;
+        }
+        .solution-item .description {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        .solution-item .details {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+        .solution-item .details ul {
+            list-style: none;
+            padding: 0;
+        }
+        .solution-item .details li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #444;
+            font-size: 15px;
+        }
+        .solution-item .details li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4A90E2;
+            font-weight: bold;
+        }
+        .pricing-section {
+            background: linear-gradient(135deg, #FFB6D9, #FFC0CB);
+            padding: 35px;
+            border-radius: 15px;
+            margin: 40px 0;
+            text-align: center;
+        }
+        .pricing-section h3 {
+            color: #1E5AA8;
+            font-size: 26px;
+            margin-bottom: 20px;
+        }
+        .price-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+        .price-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+        }
+        .price-card h4 {
+            color: #4A90E2;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        .price-card .price {
+            color: #1E5AA8;
+            font-size: 28px;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+        .price-card .description {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        .cta-section {
+            background: linear-gradient(135deg, #4A90E2, #1E5AA8);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 40px;
+        }
+        .cta-section h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+        .cta-section p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .cta-section .contact-info {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        .cta-section .contact-info p {
+            margin: 8px 0;
+            font-size: 17px;
+            font-weight: 600;
+        }
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #4A90E2, #1E5AA8);
+            color: white;
+            padding: 18px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 700;
+            margin: 30px 0 40px 0;
+            box-shadow: 0 5px 20px rgba(74, 144, 226, 0.4);
+            transition: transform 0.3s ease;
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(74, 144, 226, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="hero-section">
+            <h1>🌟 Персональная программа обучения французскому</h1>
+            <p class="tagline">Разработана специально для вас</p>
+        </div>
+
+        <div class="personal-banner">
+            <div class="info">
+                Ученик: <strong>{{surname}} {{name}}</strong>
+            </div>
+            <div class="info">
+                Уровень: <strong>{{current_level}}</strong>
+            </div>
+            <div class="info">
+                Цель: <strong>{{learning_objective}}</strong>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="introduction">
+                <h2>Уважаемый(ая) {{name}}!</h2>
+                <p>
+                    Рад представить вам комплексную программу обучения французскому языку. 
+                    Эта программа создана с учетом вашего текущего уровня подготовки, 
+                    целей обучения и индивидуальных особенностей восприятия материала. 
+                    Мой опыт работы с учениками показывает, 
+                    что такой подход дает наилучшие результаты!
+                </p>
+            </div>
+
+            <h2 class="section-title">Компоненты программы</h2>
+
+            <div class="solutions-container">
+                <div class="solution-item">
+                    <div class="number">1</div>
+                    <h3>📖 Грамматический модуль</h3>
+                    <p class="description">
+                        Систематическое изучение французской грамматики от простого к сложному. 
+                        Никакой зубрежки — только понимание и практика!
+                    </p>
+                    <div class="details">
+                        <ul>
+                            <li>Времена глаголов и их употребление</li>
+                            <li>Артикли, предлоги, местоимения</li>
+                            <li>Согласование времен и косвенная речь</li>
+                            <li>Сложные конструкции и идиомы</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="solution-item">
+                    <div class="number">2</div>
+                    <h3>💬 Разговорный модуль</h3>
+                    <p class="description">
+                        Развитие навыков устной речи, аудирования и произношения. 
+                        Вы заговорите на французском свободно и уверенно!
+                    </p>
+                    <div class="details">
+                        <ul>
+                            <li>Диалоги по бытовым и учебным темам</li>
+                            <li>Работа над произношением и акцентом</li>
+                            <li>Аудирование аутентичных материалов</li>
+                            <li>Дискуссии и обсуждения на французском</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="solution-item">
+                    <div class="number">3</div>
+                    <h3>✍️ Письменный модуль</h3>
+                    <p class="description">
+                        Формирование навыков письменной речи: от простых предложений 
+                        до сложных эссе и сочинений.
+                    </p>
+                    <div class="details">
+                        <ul>
+                            <li>Написание писем, сообщений, заметок</li>
+                            <li>Сочинения и эссе различных типов</li>
+                            <li>Работа с ошибками и их анализ</li>
+                            <li>Стилистика французского языка</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="solution-item">
+                    <div class="number">4</div>
+                    <h3>🎯 Модуль подготовки к экзаменам</h3>
+                    <p class="description">
+                        Специализированная подготовка к ОГЭ, ЕГЭ, международным экзаменам 
+                        (DELF, DALF) или университетским тестам.
+                    </p>
+                    <div class="details">
+                        <ul>
+                            <li>Разбор формата экзамена</li>
+                            <li>Отработка типовых заданий</li>
+                            <li>Пробные тесты и симуляции</li>
+                            <li>Стратегии выполнения заданий</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="solution-item">
+                    <div class="number">5</div>
+                    <h3>🎨 Культурологический модуль</h3>
+                    <p class="description">
+                        Погружение во французскую культуру, литературу, кино и искусство. 
+                        Французский — это не только язык, но и целый мир!
+                    </p>
+                    <div class="details">
+                        <ul>
+                            <li>Французское кино и музыка</li>
+                            <li>Литература и поэзия</li>
+                            <li>История и традиции Франции</li>
+                            <li>Современная франкофония</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pricing-section">
+                <h3>💰 Стоимость занятий</h3>
+                <p style="color: #1E5AA8; margin-top: 15px; font-weight: 600;">
+                    Первое занятие — БЕСПЛАТНО! Знакомство, диагностика, план обучения.
+                </p>
+                <div class="price-cards">
+                    <div class="price-card">
+                        <h4>Разовое занятие</h4>
+                        <p class="price">{{price_single}} ₽</p>
+                        <p class="description">60 минут индивидуального занятия онлайн или офлайн</p>
+                    </div>
+                    <div class="price-card">
+                        <h4>Абонемент 8 занятий</h4>
+                        <p class="price">{{price_8lessons}} ₽</p>
+                        <p class="description">Экономия 30%<br>Срок действия: 1 месяц</p>
+                    </div>
+                    <div class="price-card">
+                        <h4>Абонемент 16 занятий</h4>
+                        <p class="price">{{price_16lessons}} ₽</p>
+                        <p class="description">Экономия 36%<br>Срок действия: 2 месяца</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cta-section">
+                <h3>🚀 Готовы начать обучение?</h3>
+                <p>
+                    {{name}}, эта программа создана специально для вас! 
+                    Не откладывайте на потом — каждый день без практики 
+                    отдаляет вас от цели. Давайте начнем уже сегодня!
+                </p>
+                <div class="contact-info">
+                    <p>📱 Телефон: {{phone}}</p>
+                    <p>📧 Email: {{email}}</p>
+                    <p>💬 Telegram: {{telegram_id}}</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="https://lola-parle.ru" class="cta-button">
+                    Записаться на занятие 🎓
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сейчас или никогда!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: linear-gradient(to bottom right, #4A90E2, #87CEEB, #FFD700);
+            min-height: 120vh;
+            padding: 40px 15px;
+        }
+        .main-wrapper {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+        .flash-banner {
+            background: linear-gradient(135deg, #FF1493, #FF69B4);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 15px 15px 0 0;
+            box-shadow: 0 5px 20px rgba(255, 20, 147, 0.5);
+            animation: glow 2s infinite;
+        }
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 5px 20px rgba(255, 20, 147, 0.5); }
+            50% { box-shadow: 0 5px 30px rgba(255, 20, 147, 0.8); }
+        }
+        .flash-banner h1 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .flash-banner p {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .content-card {
+            background: white;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        .urgent-timer {
+            background: linear-gradient(135deg, #1E5AA8, #4A90E2);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        .urgent-timer h2 {
+            font-size: 26px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        .urgent-timer .warning {
+            color: #FFD700;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+        .timer-display {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .time-unit {
+            background: rgba(255, 215, 0, 0.2);
+            border: 3px solid #FFD700;
+            border-radius: 15px;
+            padding: 20px;
+            min-width: 90px;
+        }
+        .time-unit .digit {
+            font-size: 48px;
+            font-weight: 800;
+            color: #FFD700;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+        .time-unit .text {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .personalized-section {
+            background: linear-gradient(135deg, #FFF9E6, #FFECB3);
+            padding: 35px 40px;
+        }
+        .personalized-section h3 {
+            color: #1E5AA8;
+            font-size: 26px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        .personalized-section p {
+            color: #333;
+            font-size: 18px;
+            line-height: 1.7;
+        }
+        .personalized-section strong {
+            color: #FF1493;
+            font-weight: 700;
+        }
+        .main-content {
+            padding: 45px 40px 60px 40px;
+        }
+        .reality-check {
+            background: #FFF0F5;
+            border: 4px solid #FFB6D9;
+            border-radius: 15px;
+            padding: 35px;
+            margin-bottom: 35px;
+        }
+        .reality-check h4 {
+            color: #FF1493;
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+        .reality-item {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 5px solid #FF69B4;
+        }
+        .reality-item h5 {
+            color: #1E5AA8;
+            font-size: 18px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        .reality-item p {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        .action-section {
+            background: linear-gradient(135deg, #4A90E2, #87CEEB);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+        .action-section h4 {
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 800;
+        }
+        .steps {
+            display: grid;
+            gap: 20px;
+        }
+        .step-card {
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+        }
+        .step-card .step-num {
+            background: #FFD700;
+            color: #1E5AA8;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            font-weight: 800;
+            flex-shrink: 0;
+            margin-right: 20px;
+        }
+        .step-card .step-text {
+            font-size: 17px;
+            line-height: 1.5;
+            font-weight: 600;
+        }
+        .offer-highlight {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 35px 0;
+        }
+        .offer-highlight h4 {
+            color: #1E5AA8;
+            font-size: 30px;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+        .offer-boxes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+        .offer-box {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        .offer-box .icon {
+            font-size: 50px;
+            display: block;
+            margin-bottom: 15px;
+        }
+        .offer-box h5 {
+            color: #1E5AA8;
+            font-size: 20px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+        .offer-box .price {
+            color: #FF1493;
+            font-size: 32px;
+            font-weight: 900;
+            margin: 15px 0;
+        }
+        .offer-box .old {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 20px;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .offer-box .save {
+            background: #FF1493;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 700;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        .testimonial-box {
+            background: #E6F3FF;
+            border-left: 6px solid #4A90E2;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        .testimonial-box .quote {
+            color: #333;
+            font-size: 17px;
+            line-height: 1.7;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+        .testimonial-box .author {
+            color: #4A90E2;
+            font-weight: 700;
+            font-size: 16px;
+            text-align: right;
+        }
+        .final-push {
+            background: linear-gradient(135deg, #FF1493, #FF69B4);
+            color: white;
+            padding: 50px 40px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        .final-push h3 {
+            font-size: 34px;
+            margin-bottom: 25px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+        .final-push .message {
+            font-size: 20px;
+            line-height: 1.7;
+            margin-bottom: 35px;
+            font-weight: 600;
+        }
+        .final-push .contact-grid {
+            background: rgba(255, 255, 255, 0.2);
+            border: 3px solid rgba(255, 255, 255, 0.4);
+            padding: 35px;
+            border-radius: 15px;
+        }
+        .final-push .contact-grid p {
+            font-size: 22px;
+            margin: 15px 0;
+            font-weight: 700;
+        }
+        .final-push .contact-grid .cta-text {
+            background: white;
+            color: #FF1493;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+            font-size: 20px;
+            font-weight: 800;
+        }
+        .bottom-warning {
+            background: #FFD700;
+            color: #1E5AA8;
+            padding: 20px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 17px;
+            border-radius: 0 0 20px 20px;
+        }
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #4A90E2, #1E5AA8);
+            color: white;
+            padding: 18px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 700;
+            margin: 30px 0 40px 0;
+            box-shadow: 0 5px 20px rgba(74, 144, 226, 0.4);
+            transition: transform 0.3s ease;
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(74, 144, 226, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <div class="main-wrapper">
+        <div class="flash-banner">
+            <h1>⚡ Срочно! ⚡</h1>
+            <p>Последние {{places_left}} места в группе!</p>
+        </div>
+
+        <div class="content-card">
+            <div class="urgent-timer">
+                <h2>⏰ Акция заканчивается!</h2>
+                <p class="warning">После этого цена вырастет на 50%</p>
+                <div class="timer-display">
+                    <div class="time-unit">
+                        <div class="digit">[Д]</div>
+                        <div class="text">Дней</div>
+                    </div>
+                    <div class="time-unit">
+                        <div class="digit">[Ч]</div>
+                        <div class="text">Часов</div>
+                    </div>
+                    <div class="time-unit">
+                        <div class="digit">[М]</div>
+                        <div class="text">Минут</div>
+                    </div>
+                    <div class="time-unit">
+                        <div class="digit">[С]</div>
+                        <div class="text">Секунд</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="personalized-section">
+                <h3>{{name}}, время принять решение!</h3>
+                <p>
+                    Вы уже знаете о проблемах с французским. Вы видели мое решение. 
+                    Теперь остался последний шаг — <strong>ДЕЙСТВИЕ</strong>. 
+                    Но окно возможностей закрывается: до <strong>{{event_name}}</strong> 
+                    осталось всего <strong>{{days_to_event}}</strong> дней!
+                </p>
+            </div>
+
+            <div class="main-content">
+                <div class="reality-check">
+                    <h4>⚠️ Давайте начистоту:</h4>
+                    
+                    <div class="reality-item">
+                        <h5>🕐 Время не ждет</h5>
+                        <p>
+                            Каждый день промедления — это день, когда вы могли бы 
+                            улучшить свои знания. За неделю можно пройти 3-4 темы 
+                            и значительно повысить уровень.
+                        </p>
+                    </div>
+
+                    <div class="reality-item">
+                        <h5>📉 Пробелы растут</h5>
+                        <p>
+                            В школе/университете программа идет вперед. Не успеваете — 
+                            отстаете еще больше. Это снежный ком, который нужно остановить СЕЙЧАС.
+                        </p>
+                    </div>
+
+                    <div class="reality-item">
+                        <h5>💸 Цена вырастет</h5>
+                        <p>
+                            Через несколько дней скидка исчезнет. 
+                            Вы заплатите на несколько тысяч рублей больше за те же самые занятия. 
+                            Экономично ли это?
+                        </p>
+                    </div>
+
+                    <div class="reality-item">
+                        <h5>🚫 Мест не останется</h5>
+                        <p>
+                            У меня осталось только {{places_left}} свободных места в расписании. 
+                            Завтра их может уже не быть. Вы готовы ждать еще долго?
+                        </p>
+                    </div>
+                </div>
+
+                <div class="action-section">
+                    <h4>✅ Что нужно сделать прямо сейчас:</h4>
+                    <div class="steps">
+                        <div class="step-card">
+                            <div class="step-num">1</div>
+                            <div class="step-text">
+                                Напишите мне: {{phone}} или {{telegram_id}}
+                            </div>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-num">2</div>
+                            <div class="step-text">
+                                Скажите: "Хочу записаться по акции!"
+                            </div>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-num">3</div>
+                            <div class="step-text">
+                                Выберите удобное время для первого занятия
+                            </div>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-num">4</div>
+                            <div class="step-text">
+                                Получите материалы и начните обучение!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="offer-highlight">
+                    <h4>🔥 Ваша экономия сегодня:</h4>
+                    <div class="offer-boxes">
+                        <div class="offer-box">
+                            <span class="icon">📦</span>
+                            <h5>Абонемент 8 занятий</h5>
+                            <span class="old">15000 ₽</span>
+                            <div class="price">{{price_8lessons}} ₽</div>
+                            <span class="save">Экономия 4500 ₽</span>
+                        </div>
+                        <div class="offer-box">
+                            <span class="icon">🎁</span>
+                            <h5>Абонемент 16 занятий</h5>
+                            <span class="old">30000 ₽</span>
+                            <div class="price">{{price_16lessons}} ₽</div>
+                            <span class="save">Экономия 10800 ₽</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-box">
+                    <p class="quote">
+                        "Я тоже сомневалась, откладывала запись... А потом поняла, 
+                        что уже через неделю — контрольная, а я ничего не знаю. 
+                        Записалась на интенсив, и репетитор буквально спас меня! 
+                        Теперь жалею только об одном — что не начала раньше!"
+                    </p>
+                    <p class="author">— Мария К., 10 класс</p>
+                </div>
+
+                <div class="final-push">
+                    <h3>🚀 Не откладывайте!</h3>
+                    <p class="message">
+                        <strong>{{name}}</strong>, через несколько дней вы будете жалеть, 
+                        что не начали сегодня. Или будете радоваться, что сделали правильный 
+                        выбор. Решение за вами!
+                    </p>
+                    <div class="contact-grid">
+                        <p>📱 Телефон: {{phone}}</p>
+                        <p>💬 Telegram: {{telegram_id}}</p>
+                        <p>📧 Email: {{email}}</p>
+                        <div class="cta-text">
+                            Сообщите промокод "{{promo_code}}" 
+                            и получите скидку 30% + все бонусы!
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <a href="https://lola-parle.ru" class="cta-button">
+                        Записаться на занятие 🎓
+                    </a>
+                </div>
+            </div>
+
+            <div class="bottom-warning">
+                ⚠️ Внимание! Предложение действительно только до {{discount_end_date}} 23:59 ⚠️
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

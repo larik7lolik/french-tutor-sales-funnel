@@ -1,0 +1,16 @@
+# Telegram Bot
+python-telegram-bot==20.7
+python-dotenv==1.0.0
+
+# HTML to Image conversion
+html2image==2.0.4.3
+Pillow>=10.2.0
+
+# Web scraping and HTML processing
+beautifulsoup4==4.12.2
+
+# Async support
+asyncio-throttle==1.0.2
+
+# Logging and utilities
+colorama==0.4.6
